@@ -1,4 +1,6 @@
-import speedTest from 'speedtest-net';
+'use strict';
+
+import FastSpeedtest from 'fast-speedtest-api';
 import chalk from 'chalk';
 import { createSpinner } from '../utils/spinner.js';
 import {
@@ -21,34 +23,31 @@ async function runSpeedtest(opts = {}) {
   const spinner = opts.json ? null : createSpinner('Running speed test...');
   if (spinner) spinner.start();
 
-  let result;
   let status = 'ok';
 
   try {
-    result = await speedTest({ acceptLicense: true, acceptGdpr: true });
+    const speedtest = new FastSpeedtest({
+      token: 'YXNkZmFzZGxmbnNkYWZoYXNkZmhrYWxm',
+      verbose: false,
+      timeout: 10000,
+      https: true,
+      urlCount: 5,
+      bufferSize: 8,
+      unit: FastSpeedtest.UNITS.Mbps,
+    });
 
-    const download = result.download.bandwidth / 125000; // bytes/s → Mbps
-    const upload = result.upload.bandwidth / 125000;
-    const ping = result.ping.latency;
-    const jitter = result.ping.jitter;
-    const server = result.server;
-    const isp = result.isp;
-
-    if (download < 5 || upload < 2) status = 'warn';
-    if (download < 1) status = 'fail';
+    const download = await speedtest.getSpeed();
 
     if (spinner) spinner.stop();
+
+    if (download < 5) status = 'warn';
+    if (download < 1) status = 'fail';
 
     if (opts.json) {
       printJsonOutput({
         command: 'speed',
         status,
-        isp,
-        server: `${server.name}, ${server.location}`,
         download: `${download.toFixed(2)} Mbps`,
-        upload: `${upload.toFixed(2)} Mbps`,
-        ping: `${ping.toFixed(1)}ms`,
-        jitter: `${jitter.toFixed(1)}ms`,
       });
       process.exit(status === 'fail' ? 2 : status === 'warn' ? 1 : 0);
       return;
@@ -58,18 +57,13 @@ async function runSpeedtest(opts = {}) {
     printTable(
       ['Metric', 'Value', 'Status'],
       [
-        ['ISP',         chalk.white(isp), ''],
-        ['Server',      chalk.white(`${server.name}, ${server.location}`), ''],
-        ['Download',    formatMbps(download), statusBadge(download >= 25 ? 'ok' : download >= 5 ? 'warn' : 'fail')],
-        ['Upload',      formatMbps(upload),   statusBadge(upload >= 10 ? 'ok' : upload >= 2 ? 'warn' : 'fail')],
-        ['Ping',        chalk.white(`${ping.toFixed(1)}ms`), ''],
-        ['Jitter',      chalk.white(`${jitter.toFixed(1)}ms`), ''],
+        ['Download', formatMbps(download), statusBadge(download >= 25 ? 'ok' : download >= 5 ? 'warn' : 'fail')],
       ]
     );
 
-    if (status === 'ok') printSuccess(`Speed test complete. Connection looks healthy.`);
-    else if (status === 'warn') printWarning(`Speed test complete. Connection is below recommended speeds.`);
-    else printError(`Speed test complete. Connection is critically slow.`);
+    if (status === 'ok')        printSuccess('Speed test complete. Connection looks healthy.');
+    else if (status === 'warn') printWarning('Speed test complete. Connection is below recommended speeds.');
+    else                        printError('Speed test complete. Connection is critically slow.');
 
   } catch (err) {
     if (spinner) spinner.stop();
