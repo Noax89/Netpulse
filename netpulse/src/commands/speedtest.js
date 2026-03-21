@@ -1,9 +1,7 @@
-'use strict';
-
-const speedTest = require('speedtest-net');
-const chalk = require('chalk');
-const { createSpinner } = require('../utils/spinner.js');
-const {
+import speedTest from 'speedtest-net';
+import chalk from 'chalk';
+import { createSpinner } from '../utils/spinner.js';
+import {
   printSectionHeader,
   printSuccess,
   printWarning,
@@ -12,7 +10,7 @@ const {
   printJsonOutput,
   formatMbps,
   statusBadge,
-} = require('../utils/logger.js');
+} from '../utils/logger.js';
 
 async function runSpeedtest(opts = {}) {
   if (!opts.json) {
@@ -90,4 +88,4 @@ async function runSpeedtest(opts = {}) {
   process.exit(status === 'fail' ? 2 : status === 'warn' ? 1 : 0);
 }
 
-module.exports = { runSpeedtest };
+export { runSpeedtest };

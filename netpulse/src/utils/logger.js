@@ -1,7 +1,5 @@
-'use strict';
-
-const chalk = require('chalk');
-const Table = require('cli-table3');
+import chalk from 'chalk';
+import Table from 'cli-table3';
 
 function printBanner() {
   console.log('');
@@ -93,7 +91,7 @@ function printJsonOutput(data) {
   console.log(JSON.stringify(data, null, 2));
 }
 
-module.exports = {
+export {
   printBanner,
   printSectionHeader,
   printSuccess,

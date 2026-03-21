@@ -1,9 +1,7 @@
-'use strict';
-
-const wifi = require('node-wifi');
-const chalk = require('chalk');
-const { createSpinner } = require('../utils/spinner.js');
-const {
+import wifi from 'node-wifi';
+import chalk from 'chalk';
+import { createSpinner } from '../utils/spinner.js';
+import {
   printSectionHeader,
   printSuccess,
   printWarning,
@@ -12,7 +10,7 @@ const {
   printJsonOutput,
   formatSignal,
   statusBadge,
-} = require('../utils/logger.js');
+} from '../utils/logger.js';
 
 wifi.init({ iface: null }); // null = auto-select interface
 
@@ -110,4 +108,4 @@ async function runWifi(opts = {}) {
   process.exit(status === 'fail' ? 2 : status === 'warn' ? 1 : 0);
 }
 
-module.exports = { runWifi };
+export { runWifi };

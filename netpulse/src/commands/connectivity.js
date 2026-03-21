@@ -1,9 +1,7 @@
-'use strict';
-
-const ping = require('ping');
-const chalk = require('chalk');
-const { createSpinner } = require('../utils/spinner.js');
-const {
+import ping from 'ping';
+import chalk from 'chalk';
+import { createSpinner } from '../utils/spinner.js';
+import {
   printSectionHeader,
   printSuccess,
   printError,
@@ -12,7 +10,7 @@ const {
   printJsonOutput,
   formatMs,
   statusBadge,
-} = require('../utils/logger.js');
+} from '../utils/logger.js';
 
 async function runConnectivity(host, opts = {}) {
   const count = parseInt(opts.count || 5, 10);
@@ -94,4 +92,4 @@ async function runConnectivity(host, opts = {}) {
   process.exit(status === 'fail' ? 2 : status === 'warn' ? 1 : 0);
 }
 
-module.exports = { runConnectivity };
+export { runConnectivity };

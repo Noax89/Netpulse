@@ -1,16 +1,14 @@
-'use strict';
-
-const net = require('net');
-const chalk = require('chalk');
-const { createSpinner } = require('../utils/spinner.js');
-const {
+import net from 'net';
+import chalk from 'chalk';
+import { createSpinner } from '../utils/spinner.js';
+import {
   printSectionHeader,
   printSuccess,
   printError,
   printTable,
   printJsonOutput,
   statusBadge,
-} = require('../utils/logger.js');
+} from '../utils/logger.js';
 
 function checkPort(host, port, timeout) {
   return new Promise((resolve) => {
@@ -113,4 +111,4 @@ async function runPortCheck(host, port, opts = {}) {
   process.exit(result.open ? 0 : 2);
 }
 
-module.exports = { runPortCheck };
+export { runPortCheck };

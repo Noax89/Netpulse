@@ -29,10 +29,11 @@
   },
   "dependencies": {
     "chalk": "^4.1.2",
+    "cli-table3": "^0.6.5",
     "commander": "^11.1.0",
     "node-wifi": "^2.0.16",
     "ora": "^5.4.1",
+    "ping": "^1.0.0",
     "speedtest-net": "^2.2.0"
-  },
-  "devDependencies": {}
+  }
 }

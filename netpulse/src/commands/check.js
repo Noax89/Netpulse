@@ -1,10 +1,8 @@
-'use strict';
-
-const ping = require('ping');
-const wifi = require('node-wifi');
-const chalk = require('chalk');
-const { createSpinner } = require('../utils/spinner.js');
-const {
+import ping from 'ping';
+import wifi from 'node-wifi';
+import chalk from 'chalk';
+import { createSpinner } from '../utils/spinner.js';
+import {
   printBanner,
   printSectionHeader,
   printSuccess,
@@ -17,7 +15,7 @@ const {
   formatMbps,
   formatSignal,
   statusBadge,
-} = require('../utils/logger.js');
+} from '../utils/logger.js';
 
 wifi.init({ iface: null });
 
@@ -163,4 +161,4 @@ async function runFullCheck(opts = {}) {
   process.exit(overall === 'fail' ? 2 : overall === 'warn' ? 1 : 0);
 }
 
-module.exports = { runFullCheck };
+export { runFullCheck };
