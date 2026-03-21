@@ -1,15 +1,13 @@
 #!/usr/bin/env node
 
-'use strict';
-
-const { program } = require('commander');
-const chalk = require('chalk');
-const { runConnectivity } = require('../src/commands/connectivity');
-const { runSpeedtest } = require('../src/commands/speedtest');
-const { runWifi } = require('../src/commands/wifi');
-const { runPortCheck } = require('../src/commands/port');
-const { runFullCheck } = require('../src/commands/check');
-const { printBanner } = require('../src/utils/logger');
+import { program } from 'commander';
+import chalk from 'chalk';
+import { runConnectivity } from '../src/commands/connectivity.js';
+import { runSpeedtest } from '../src/commands/speedtest.js';
+import { runWifi } from '../src/commands/wifi.js';
+import { runPortCheck } from '../src/commands/port.js';
+import { runFullCheck } from '../src/commands/check.js';
+import { printBanner } from '../src/utils/logger.js';
 
 program
   .name('netpulse')

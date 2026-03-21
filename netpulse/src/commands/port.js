@@ -2,7 +2,7 @@
 
 const net = require('net');
 const chalk = require('chalk');
-const { createSpinner } = require('../utils/spinner');
+const { createSpinner } = require('../utils/spinner.js');
 const {
   printSectionHeader,
   printSuccess,
@@ -10,7 +10,7 @@ const {
   printTable,
   printJsonOutput,
   statusBadge,
-} = require('../utils/logger');
+} = require('../utils/logger.js');
 
 function checkPort(host, port, timeout) {
   return new Promise((resolve) => {

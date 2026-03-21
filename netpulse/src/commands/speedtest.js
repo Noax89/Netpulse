@@ -2,7 +2,7 @@
 
 const speedTest = require('speedtest-net');
 const chalk = require('chalk');
-const { createSpinner } = require('../utils/spinner');
+const { createSpinner } = require('../utils/spinner.js');
 const {
   printSectionHeader,
   printSuccess,
@@ -12,7 +12,7 @@ const {
   printJsonOutput,
   formatMbps,
   statusBadge,
-} = require('../utils/logger');
+} = require('../utils/logger.js');
 
 async function runSpeedtest(opts = {}) {
   if (!opts.json) {

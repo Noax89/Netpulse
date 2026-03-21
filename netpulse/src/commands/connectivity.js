@@ -2,7 +2,7 @@
 
 const ping = require('ping');
 const chalk = require('chalk');
-const { createSpinner } = require('../utils/spinner');
+const { createSpinner } = require('../utils/spinner.js');
 const {
   printSectionHeader,
   printSuccess,
@@ -12,7 +12,7 @@ const {
   printJsonOutput,
   formatMs,
   statusBadge,
-} = require('../utils/logger');
+} = require('../utils/logger.js');
 
 async function runConnectivity(host, opts = {}) {
   const count = parseInt(opts.count || 5, 10);

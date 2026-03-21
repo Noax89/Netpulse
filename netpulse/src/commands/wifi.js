@@ -2,7 +2,7 @@
 
 const wifi = require('node-wifi');
 const chalk = require('chalk');
-const { createSpinner } = require('../utils/spinner');
+const { createSpinner } = require('../utils/spinner.js');
 const {
   printSectionHeader,
   printSuccess,
@@ -12,7 +12,7 @@ const {
   printJsonOutput,
   formatSignal,
   statusBadge,
-} = require('../utils/logger');
+} = require('../utils/logger.js');
 
 wifi.init({ iface: null }); // null = auto-select interface
 

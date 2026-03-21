@@ -3,7 +3,7 @@
 const ping = require('ping');
 const wifi = require('node-wifi');
 const chalk = require('chalk');
-const { createSpinner } = require('../utils/spinner');
+const { createSpinner } = require('../utils/spinner.js');
 const {
   printBanner,
   printSectionHeader,
@@ -17,7 +17,7 @@ const {
   formatMbps,
   formatSignal,
   statusBadge,
-} = require('../utils/logger');
+} = require('../utils/logger.js');
 
 wifi.init({ iface: null });
 

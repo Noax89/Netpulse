@@ -1,38 +1,38 @@
 {
   "name": "@noax89/netpulse",
   "version": "1.0.0",
-  "description": "⚡ Network diagnostics CLI — ping, speed, Wi-Fi & port checks",
-  "main": "bin/netpulse.js",
-  "bin": {
-    "netpulse": "./bin/netpulse.js"
-  },
-  "scripts": {
-    "start": "node bin/netpulse.js",
-    "test": "node bin/netpulse.js check"
-  },
-  "keywords": ["network", "cli", "diagnostics", "ping", "speedtest", "devtools"],
-  "files": [
-  "bin/",
-  "src/",
-  "README.md"
-],    
-  "author": "MOSHOOD NOAH <moshoodqudus89@gmail.com>",
-  "license": "MIT",
-  "homepage": "https://github.com/Noax89/Netpulse",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Noax89/Netpulse.git"
-  },
+  "description": "Network diagnostics CLI — connectivity, speed, Wi-Fi, and ports",
+  "keywords": [
+    "network",
+    "diagnostics",
+    "wifi",
+    "speedtest",
+    "cli"
+  ],
+  "homepage": "https://github.com/Noax89/Netpulse#readme",
   "bugs": {
     "url": "https://github.com/Noax89/Netpulse/issues"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Noax89/Netpulse.git"
+  },
+  "license": "MIT",
+  "author": "Noax",
+  "type": "module",
+  "main": "bin/netpulse.js",
+  "bin": {
+    "netpulse": "bin/netpulse.js"
+  },
+  "scripts": {
+    "start": "node bin/netpulse.js"
+  },
   "dependencies": {
     "chalk": "^4.1.2",
-    "cli-table3": "^0.6.3",
     "commander": "^11.1.0",
     "node-wifi": "^2.0.16",
     "ora": "^5.4.1",
-    "ping": "^0.4.4",
     "speedtest-net": "^2.2.0"
-  }
+  },
+  "devDependencies": {}
 }
