@@ -12,6 +12,9 @@ npm install
 
 # Install globally (use as `netpulse` anywhere)
 npm install -g .
+
+# Local machine Installation 
+npm install @noax89/netpulse
 ```
 
 ---
