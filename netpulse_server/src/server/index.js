@@ -4,6 +4,9 @@ import { Server } from 'socket.io';
 import os from 'os';
 import { fileURLToPath } from 'url';
 import { resolve } from 'path';
+import swaggerUi from 'swagger-ui-express';
+import swaggerSpec from './docs/swagger.js';
+
 
 import { corsMiddleware } from './middleware/cors.js';
 import { errorHandler, notFound } from './middleware/errors.js';
@@ -71,6 +74,13 @@ async function startServer(port = DEFAULT_PORT) {
   // Health check
   app.get('/health', (_req, res) => res.json({ ok: true, timestamp: new Date().toISOString() }));
 
+  // Mount Swagger UI
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
+// Expose the raw OpenAPI JSON (useful for Postman import)
+app.get('/api/docs.json', (req, res) => res.json(swaggerSpec));
+
+
   // ── Error handlers ─────────────────────────────────────────────
   app.use(notFound);
   app.use(errorHandler);
@@ -94,6 +104,7 @@ async function startServer(port = DEFAULT_PORT) {
   console.log(`  GET  ${url}/api/speed`);
   console.log(`  GET  ${url}/api/port?host=github.com&port=443`);
   console.log(`  WS   ws://localhost:${port}  (ping:update, wifi:signal, status:health, nearby:scan)`);
+  console.log(`  GET  ${url}/api/docs`);
   console.log('\n');
 
   // ── Start WebSocket emitters ───────────────────────────────────

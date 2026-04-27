@@ -1,6 +1,37 @@
 import { Router } from 'express';
 import { getSpeedData } from '../../core/speedtest.js';
 
+/**
+ * @swagger
+ * /api/speed:
+ *   get:
+ *     summary: Run a speed test
+ *     description: >
+ *       Measures download speed via fast.com.
+ *       Rate limited to one request per 30 seconds per IP.
+ *     tags: [Speed]
+ *     responses:
+ *       200:
+ *         description: Speed test result
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 download:  { type: number, example: 87.42 }
+ *                 status:    { type: string, example: ok }
+ *                 timestamp: { type: string }
+ *       429:
+ *         description: Rate limited — too many requests
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:     { type: string, example: rate_limited }
+ *                 retryAfter: { type: integer, example: 28 }
+ */
+
 const router = Router();
 
 // Simple in-memory rate limiter — speed tests are expensive

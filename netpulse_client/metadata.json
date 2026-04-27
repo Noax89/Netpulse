@@ -1,0 +1,6 @@
+{
+  "name": "netpulse Dashboard",
+  "description": "Production-grade network diagnostics dashboard with real-time latency monitoring, speed tests, and Wi-Fi analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["network_diagnostics", "realtime_monitoring"]
+}
