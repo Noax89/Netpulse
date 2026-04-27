@@ -1,0 +1,4 @@
+# Ignore compiled output
+*.js.map
+dist/
+build/

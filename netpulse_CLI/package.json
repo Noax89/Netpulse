@@ -1,12 +1,14 @@
 {
   "name": "@noax89/netpulse",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Network diagnostics CLI — connectivity, speed, Wi-Fi, and ports",
   "keywords": [
     "network",
     "diagnostics",
     "wifi",
     "speedtest",
+
+    
     "cli"
   ],
   "homepage": "https://github.com/Noax89/Netpulse#readme",
@@ -18,6 +20,11 @@
     "url": "git+https://github.com/Noax89/Netpulse.git"
   },
   "license": "MIT",
+  "files": [
+  "bin/",
+  "src/",
+  "README.md"
+  ],
   "author": "Noax",
   "type": "module",
   "main": "bin/netpulse.js",

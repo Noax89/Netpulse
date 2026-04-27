@@ -1,0 +1,44 @@
+{
+  "name": "@noax89/netpulse",
+  "version": "1.1.0",
+  "description": "Network diagnostics CLI with web dashboard — ping, speed, Wi-Fi, ports",
+  "main": "src/server/index.js",
+  "bin": {
+    "netpulse": "./bin/netpulse.js"
+  },
+  "scripts": {
+    "start": "node src/server/index.js",
+    "dev": "nodemon src/server/index.js",
+    "ui": "node bin/netpulse.js ui",
+    "test": "node bin/netpulse.js check"
+  },
+  "keywords": [
+    "network",
+    "cli",
+    "diagnostics",
+    "devtool",
+    "dashboard",
+    "wifi",
+    "ping"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+   "dependencies": {
+     "chalk": "^4.1.2",
+     "cli-table3": "^0.6.3",
+     "commander": "^11.1.0",
+     "express": "^4.18.2",
+     "fast-speedtest-api": "^0.3.2",
+     "node-wifi": "^2.0.16",
+     "nodemon": "^3.0.3",
+     "open": "^9.1.0",
+     "ora": "^5.4.1",
+     "ping": "^0.4.4",
+     "socket.io": "^4.7.2",
+     "speedtest-net": "^2.2.0"
+   },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

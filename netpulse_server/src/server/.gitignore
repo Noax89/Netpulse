@@ -1,0 +1,7 @@
+# Ignore compiled output
+*.js.map
+dist/
+build/
+# Ignore environment files
+.env
+.env.*

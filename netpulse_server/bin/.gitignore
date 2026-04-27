@@ -1,0 +1,3 @@
+# Ignore compiled output and logs
+*.js.map
+*.log
